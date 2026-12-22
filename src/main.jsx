@@ -225,8 +225,17 @@ function Intro() {
 }
 
 function Home() {
-  const [activeId, setActiveId] = useState('tally');
+  const [activeId, setActiveId] = useState(() => {
+    const fromHash = window.location.hash.slice(1);
+    if (projects[fromHash]) return fromHash;
+    try {
+      const previous = sessionStorage.getItem('portfolio-selected-project');
+      if (projects[previous]) return previous;
+    } catch {}
+    return 'tally';
+  });
   const projectIds = Object.keys(projects);
+  useEffect(() => { try { sessionStorage.setItem('portfolio-selected-project', activeId); } catch {} }, [activeId]);
   useEffect(() => {
     const section = document.querySelector('.experience');
     if (!section) return undefined;
@@ -291,6 +300,19 @@ const caseSections = [['demo', 'Demo'], ['problem', 'Why'], ['decisions', 'Choic
 function Flow({ steps }) {
   return <div className="case-flow" aria-label={steps.join(', then ')}>{steps.map((step,index) => <React.Fragment key={step}>{index > 0 && <span className="flow-arrow" aria-hidden="true">→</span>}<span className="flow-step">{step}</span></React.Fragment>)}</div>;
 }
+function ArchitectureMap({ streams }) {
+  return <div className="architecture-map" aria-label="Product architecture and data flows">
+    {streams.map(stream => <section className="architecture-stream" key={stream.label} aria-label={stream.label}>
+      <h3>{stream.label}</h3>
+      <div className="architecture-flow">
+        {stream.steps.map((step, index) => <React.Fragment key={step.name}>
+          {index > 0 && <span className="architecture-arrow" aria-hidden="true">→</span>}
+          <div className="architecture-step"><strong>{step.name}</strong><span>{step.detail}</span></div>
+        </React.Fragment>)}
+      </div>
+    </section>)}
+  </div>;
+}
 function DecisionEvidence({ id, index }) {
   if (id === 'tally' && index === 2) return <figure className="case-evidence forecast-evidence"><figcaption>Funding example from Tally’s documented scenario</figcaption><div className="forecast-evidence-grid"><div><small>Payment on day 20</small><strong>$740</strong><span>Payday on day 19</span></div><div><small>Payment on day 17</small><strong>$960</strong><span>Before the $220 payday</span></div></div></figure>;
   if (id === 'mochi' && index === 0) return <figure className="case-evidence note-evidence"><figcaption>Example note with its transcript reference</figcaption><div className="note-evidence-grid"><div><small>My notes</small><p>Evaluate retrieval vs. generation?</p></div><div><small>Enhanced notes</small><p>Evaluate retrieval quality and answer quality separately.</p><span>02:14 · Transcript</span></div></div></figure>;
@@ -309,6 +331,9 @@ function DecisionVisual({ id, index }) {
   if (id === 'cartparty' && index === 2) return <div className="choice-visual cart-price-visual"><span>PRICE HISTORY</span><div><i/><i/><i/><i/><i className="price-drop"/></div><p>Saved product · latest observation</p></div>;
   if (id === 'meander' && index === 1) return <div className="choice-visual meander-selection-visual"><div className="candidate-field" aria-hidden="true">{Array.from({length:28},(_,i)=><i key={i}/>)}</div><img src="/assets/meander/central-park.svg" alt="Selected Central Park artwork from the Meander engine"/><span>28 compositions → one print</span></div>;
   if (id === 'meander' && index === 2) return <div className="choice-visual meander-private-visual"><span>ROUTE PROCESSING</span><strong>In memory</strong><div><span>Artwork</span><b>Private by default</b></div></div>;
+  if (id === 'letteralchemy' && index === 0) return <div className="choice-visual alchemy-clue-visual">{[
+    ['rose', 'Consonant', 'ALONG → AMONG'], ['ochre', 'Vowel', 'BREAD → BROAD'], ['sage', 'Reverse', 'STRESSED → DESSERTS'], ['violet', 'Anagram', 'EARTH → HEART'],
+  ].map(([color, rule, words]) => <div key={rule}><i className={color} aria-hidden="true">✦</i><b>{rule}</b><span>{words}</span></div>)}</div>;
   if (id === 'letteralchemy' && index === 1) return <div className="choice-visual alchemy-motion-visual"><div className="alchemy-mini-tiles">{[...'ALONG'].map((letter,i)=><span key={i}>{letter}</span>)}</div><span className="mini-rule">✦</span><div className="alchemy-mini-tiles changed">{[...'AMONG'].map((letter,i)=><span key={i}>{letter}</span>)}</div><small>One transformation per move</small></div>;
   if (id === 'letteralchemy' && index === 2) return <div className="choice-visual alchemy-modes-visual"><div><b>Standard</b><span>Color clue can be revealed</span></div><div><b>Hard</b><span>Transformation stays hidden</span></div></div>;
   return <div className="choice-visual"><span>{projects[id].name}</span></div>;
@@ -375,6 +400,7 @@ function CaseStudy({ id }) {
         <div className="case-content">
           <section className="case-sandbox" id="case-demo" tabIndex={-1} aria-label={`${project.name} sandbox`}>
             <div className="case-section-label"><h2>Try it</h2></div>
+            <p className="case-demo-instruction">{project.demoInstruction}</p>
             <div className="project-preview case-preview" data-preview-id={id}>
               <Suspense fallback={<div className="case-loading">Loading {project.name}…</div>}><Sandbox key={id} /></Suspense>
             </div>
@@ -385,8 +411,8 @@ function CaseStudy({ id }) {
               <div className="decision-list">{project.decisions.map((decision,index) => <div key={decision.title} className="decision" data-decision-index={index} data-active={activeDecision === index}><h3>{decision.title}</h3><p>{decision.text}</p>{decision.example && <Flow steps={decision.example}/>} {decision.comparison && <div className="case-comparison">{decision.comparison.map(item => <p key={item}>{item}</p>)}</div>}<div className="decision-inline-visual"><DecisionVisual id={id} index={index}/></div></div>)}</div>
               <div className="decision-sticky-visual" aria-label={`Product detail for ${project.decisions[activeDecision]?.title}`}><div className="decision-visual-transition" key={`${id}-${activeDecision}`}><DecisionVisual id={id} index={activeDecision}/></div></div>
             </div></section>
-            <section id="case-architecture" tabIndex={-1}><h2>How it works</h2><Flow steps={project.architecture.flow}/><p>{project.architecture.detail}</p></section>
-            <section id="case-results" tabIndex={-1}><h2>Results</h2><p>{project.results}</p></section>
+            <section id="case-architecture" tabIndex={-1}><h2>How it works</h2><ArchitectureMap streams={project.architecture.streams}/></section>
+            <section id="case-results" tabIndex={-1}><h2>Results</h2><dl className="case-result-list"><div><dt>In practice</dt><dd>{project.results.evidence}</dd></div><div><dt>Limit</dt><dd>{project.results.limit}</dd></div></dl></section>
           </article>
         </div>
       </div>
