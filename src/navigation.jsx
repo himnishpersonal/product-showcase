@@ -35,12 +35,13 @@ function markPreview(id) {
   return preview;
 }
 
-export function PortfolioLink({ href, children, ...props }) {
+export function PortfolioLink({ href, children, onClick, ...props }) {
   const navigate = useContext(NavigationContext);
   return (
     <a href={href} {...props} onClick={(event) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      onClick?.(event);
       navigate(href, event.detail !== 0);
     }}>
       {children}

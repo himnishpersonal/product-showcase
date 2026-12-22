@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { NavigationProvider, PortfolioLink, usePortfolioNavigation } from './navigation';
 import '@fontsource-variable/inter';
@@ -227,6 +227,15 @@ function Intro() {
 function Home() {
   const [activeId, setActiveId] = useState('tally');
   const projectIds = Object.keys(projects);
+  useEffect(() => {
+    const section = document.querySelector('.experience');
+    if (!section) return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { section.dataset.entered = 'true'; observer.disconnect(); }
+    }, { rootMargin: '0px 0px -12% 0px', threshold: .1 });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
   function moveProject(event) {
     if (!['ArrowDown','ArrowRight','ArrowUp','ArrowLeft'].includes(event.key)) return;
     event.preventDefault();
@@ -251,12 +260,12 @@ function Home() {
         </div>
       </section>
       <section className="experience shell" aria-labelledby="experience-title">
-        <div className="experience-heading"><h2 id="experience-title">Experience</h2><p>Incoming Product Engineer 2 · Appian</p></div>
-        <div className="experience-results">
-          <article><strong>85%</strong><p>less manual research time</p><span>Fannie Mae · 115+ analysts</span></article>
-          <article><strong>75 → &lt;10 min</strong><p>per transcript reviewed</p><span>Fannie Mae · 20 counterparties</span></article>
-          <article><strong>3h / day</strong><p>manual reporting removed</p><span>Hughes Network Systems</span></article>
+        <div className="experience-heading"><h2 id="experience-title">Built for work.</h2><p>Fannie Mae · Software Engineer</p></div>
+        <div className="experience-products">
+          <article><h3>NewsDesk</h3><p>AI-powered daily news intelligence for credit risk analysts.</p><dl><div><dt>115+</dt><dd>Users</dd></div><div><dt>5</dt><dd>Business units</dd></div><div><dt>85%</dt><dd>Less manual research time</dd></div></dl></article>
+          <article><h3>Earnings Intelligence</h3><p>AI-powered earnings transcript analysis for counterparty risk.</p><dl><div><dt>75 → &lt;10 min</dt><dd>Transcript review time</dd></div><div><dt>20</dt><dd>Counterparties covered</dd></div></dl></article>
         </div>
+        <div className="experience-next"><span>What’s next</span><p>Incoming Product Engineer II · Appian</p></div>
       </section>
       <section className="about shell" id="about" tabIndex={-1}>
         <h2>About</h2>
@@ -290,22 +299,78 @@ function DecisionEvidence({ id, index }) {
   return null;
 }
 
+function DecisionVisual({ id, index }) {
+  if ((id === 'tally' && index === 2) || (id === 'mochi' && index === 0) || (id === 'cartparty' && index === 1) || (id === 'meander' && index === 0)) return <DecisionEvidence id={id} index={index}/>;
+  if (id === 'tally' && index === 0) return <div className="choice-visual tally-confirm-visual"><div className="choice-visual-top"><span>Tally</span><span>Expense</span></div><p className="confirm-message">“I spent $12 on lunch.”</p><div className="confirm-details"><span>Amount <b>$12</b></span><span>Category <b>Dining</b></span></div><div className="confirm-action">Review <span>→</span></div></div>;
+  if (id === 'tally' && index === 1) return <div className="choice-visual tally-compare-visual"><div><b>Expense</b><span>Spending changes</span><span>Budget changes</span></div><div><b>Transfer</b><span>Balances move</span><span>Spending stays</span></div></div>;
+  if (id === 'mochi' && index === 1) return <div className="choice-visual mochi-local-visual"><span className="choice-eyebrow">ON THIS MAC</span><div><b>Audio</b><i>→</i><b>Whisper</b><i>→</i><b>Qwen</b><i>→</i><b>Enhanced note</b></div></div>;
+  if (id === 'mochi' && index === 2) return <div className="choice-visual mochi-scope-visual"><div><span>Notebook</span><b>Private by default</b></div><i>↓</i><div><span>Selected context</span><b>Read-only MCP access</b></div></div>;
+  if (id === 'cartparty' && index === 0) return <div className="choice-visual cart-vote-visual"><img src="/assets/sofa.jpg" alt="Sofa saved to an apartment shopping board"/><div><span>Apartment picks</span><b>Living room sofa</b><div><span className="cart-sample-vote" aria-hidden="true">♡ Love</span><span>Shared with the party</span></div></div></div>;
+  if (id === 'cartparty' && index === 2) return <div className="choice-visual cart-price-visual"><span>PRICE HISTORY</span><div><i/><i/><i/><i/><i className="price-drop"/></div><p>Saved product · latest observation</p></div>;
+  if (id === 'meander' && index === 1) return <div className="choice-visual meander-selection-visual"><div className="candidate-field" aria-hidden="true">{Array.from({length:28},(_,i)=><i key={i}/>)}</div><img src="/assets/meander/central-park.svg" alt="Selected Central Park artwork from the Meander engine"/><span>28 compositions → one print</span></div>;
+  if (id === 'meander' && index === 2) return <div className="choice-visual meander-private-visual"><span>ROUTE PROCESSING</span><strong>In memory</strong><div><span>Artwork</span><b>Private by default</b></div></div>;
+  if (id === 'letteralchemy' && index === 1) return <div className="choice-visual alchemy-motion-visual"><div className="alchemy-mini-tiles">{[...'ALONG'].map((letter,i)=><span key={i}>{letter}</span>)}</div><span className="mini-rule">✦</span><div className="alchemy-mini-tiles changed">{[...'AMONG'].map((letter,i)=><span key={i}>{letter}</span>)}</div><small>One transformation per move</small></div>;
+  if (id === 'letteralchemy' && index === 2) return <div className="choice-visual alchemy-modes-visual"><div><b>Standard</b><span>Color clue can be revealed</span></div><div><b>Hard</b><span>Transformation stays hidden</span></div></div>;
+  return <div className="choice-visual"><span>{projects[id].name}</span></div>;
+}
+
 function CaseStudy({ id }) {
   const project = projects[id];
   const Sandbox = sandboxes[id];
   const ids = Object.keys(projects);
   const next = ids[(ids.indexOf(id) + 1) % ids.length];
+  const [activeSection, setActiveSection] = useState(() => window.location.hash.match(/^#\/work\/[^/]+\/(demo|problem|decisions|architecture|results)$/)?.[1] || 'demo');
+  const [activeDecision, setActiveDecision] = useState(0);
+  const manualNavSection = useRef(null);
+  useEffect(() => {
+    const sections = caseSections.map(([key]) => document.getElementById(`case-${key}`)).filter(Boolean);
+    const markRevealed = element => {
+      element.querySelectorAll(':scope > h2, .case-section-label > h2, :scope > p, .decision h3, .decision > p, .case-flow').forEach(item => item.dataset.revealed = 'true');
+    };
+    const sectionObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) markRevealed(entry.target);
+      const anchor = Math.max(136, innerHeight * .17);
+      if (manualNavSection.current) return;
+      const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
+      const current = atBottom ? sections.at(-1) : sections.find(element => { const rect = element.getBoundingClientRect(); return rect.top <= anchor && rect.bottom > anchor; }) || sections.find(element => element.getBoundingClientRect().top > anchor) || sections.at(-1);
+      if (current) setActiveSection(current.id.replace('case-',''));
+    }, { rootMargin: '-100px 0px -15% 0px', threshold: [0,.15,.5] });
+    sections.forEach(section => sectionObserver.observe(section));
+    const decisions = [...document.querySelectorAll('#case-decisions .decision')];
+    const decisionObserver = new IntersectionObserver(entries => {
+      const anchor = innerHeight * .445;
+      let current = decisions[0];
+      for (const decision of decisions) if (decision.getBoundingClientRect().top <= anchor + 12) current = decision;
+      if (current) setActiveDecision(Number(current.dataset.decisionIndex));
+      entries.forEach(entry => { if (entry.isIntersecting) markRevealed(entry.target); });
+    }, { rootMargin: '-38% 0px -50% 0px', threshold: [0] });
+    decisions.forEach(decision => decisionObserver.observe(decision));
+    const clearManual = () => { manualNavSection.current = null; };
+    const restoreSection = () => {
+      manualNavSection.current = null;
+      setActiveSection(window.location.hash.match(/^#\/work\/[^/]+\/(demo|problem|decisions|architecture|results)$/)?.[1] || 'demo');
+    };
+    const clearManualOnKeydown = event => { if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key)) clearManual(); };
+    window.addEventListener('wheel',clearManual,{passive:true});
+    window.addEventListener('touchstart',clearManual,{passive:true});
+    window.addEventListener('pointerdown',clearManual,{passive:true});
+    window.addEventListener('keydown',clearManualOnKeydown);
+    window.addEventListener('popstate',restoreSection);
+    window.addEventListener('hashchange',restoreSection);
+    return () => { sectionObserver.disconnect(); decisionObserver.disconnect(); window.removeEventListener('wheel',clearManual); window.removeEventListener('touchstart',clearManual); window.removeEventListener('pointerdown',clearManual); window.removeEventListener('keydown',clearManualOnKeydown); window.removeEventListener('popstate',restoreSection); window.removeEventListener('hashchange',restoreSection); };
+  }, [id]);
+  const renderCaseNav = className => <nav className={className} aria-label="Case study sections">{caseSections.map(([section,label]) => <PortfolioLink key={section} href={`#/work/${id}/${section}`} onClick={() => { manualNavSection.current = section; setActiveSection(section); }} aria-current={activeSection === section ? 'location' : undefined}>{label}</PortfolioLink>)}</nav>;
   return <>
     <Header casePage={id} />
     <main id="case-main" tabIndex={-1} className={`case shell case-${id}`}>
       <div className="case-heading"><h1>{project.name}</h1><p>{project.summary}</p></div>
+      {renderCaseNav('case-nav')}
       <div className="case-layout">
         <aside className="case-meta">
           <div><h2>Role</h2><p>{project.role}</p></div>
           <div><h2>Stack</h2><p>{project.stack}</p></div>
           {project.collaborator && <div className="case-collaborator"><h2>{project.collaborator.title}</h2><a href={project.collaborator.url} target="_blank" rel="noreferrer">{project.collaborator.name} <Arrow /></a></div>}
           <div className="case-links">{project.links.map(link => <a key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.title} <Arrow /></a>)}</div>
-          <nav aria-label="Case study sections">{caseSections.map(([section,label]) => <PortfolioLink key={section} href={`#/work/${id}/${section}`}>{label}</PortfolioLink>)}</nav>
         </aside>
         <div className="case-content">
           <section className="case-sandbox" id="case-demo" tabIndex={-1} aria-label={`${project.name} sandbox`}>
@@ -316,7 +381,10 @@ function CaseStudy({ id }) {
           </section>
           <article className="case-article">
             <section id="case-problem" tabIndex={-1}><h2>Why I built it</h2><p>{project.problem}</p></section>
-            <section id="case-decisions" tabIndex={-1}><h2>Product decisions</h2><div className="decision-list">{project.decisions.map((decision,index) => <div key={decision.title} className="decision"><h3>{decision.title}</h3><p>{decision.text}</p>{decision.example && <Flow steps={decision.example}/>} {decision.comparison && <div className="case-comparison">{decision.comparison.map(item => <p key={item}>{item}</p>)}</div>}<DecisionEvidence id={id} index={index}/></div>)}</div></section>
+            <section id="case-decisions" tabIndex={-1}><h2>Product decisions</h2><div className="decision-story">
+              <div className="decision-list">{project.decisions.map((decision,index) => <div key={decision.title} className="decision" data-decision-index={index} data-active={activeDecision === index}><h3>{decision.title}</h3><p>{decision.text}</p>{decision.example && <Flow steps={decision.example}/>} {decision.comparison && <div className="case-comparison">{decision.comparison.map(item => <p key={item}>{item}</p>)}</div>}<div className="decision-inline-visual"><DecisionVisual id={id} index={index}/></div></div>)}</div>
+              <div className="decision-sticky-visual" aria-label={`Product detail for ${project.decisions[activeDecision]?.title}`}><div className="decision-visual-transition" key={`${id}-${activeDecision}`}><DecisionVisual id={id} index={activeDecision}/></div></div>
+            </div></section>
             <section id="case-architecture" tabIndex={-1}><h2>How it works</h2><Flow steps={project.architecture.flow}/><p>{project.architecture.detail}</p></section>
             <section id="case-results" tabIndex={-1}><h2>Results</h2><p>{project.results}</p></section>
           </article>
