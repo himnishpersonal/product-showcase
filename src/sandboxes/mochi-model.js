@@ -1,0 +1,9 @@
+export const fixtures = [
+  { id:'rag', title:'Retrieval & context', folder:'Learning', original:'RAG\n• Retrieve relevant documents first\n• Use those docs as context for the model\n• Question: how to evaluate retrieval vs. generation?', transcript:[['00:18','Retrieval-augmented generation retrieves relevant documents before passing context to the model.'],['02:14','Evaluate retrieval quality separately from answer quality. A model can produce a fluent answer using the wrong sources.'],['03:40','Preserve the source reference so a reader can verify the information later.']], suggestions:[['Retrieval-augmented generation retrieves documents before producing an answer.','00:18'],['Evaluate retrieval quality and answer quality separately. Fluency alone does not establish that the sources were relevant.','02:14'],['Keep source references so the result can be verified.','03:40']] },
+  { id:'apartment', title:'Apartment planning', folder:'Meetings', original:'• Measure living room\n• Compare desks before buying\n• Keep our shortlist together', transcript:[['00:12','We should measure the living room before ordering a sofa.'],['01:06','Maya will compare two desks by Friday so we can decide together.'],['02:28','Let’s keep the shortlist in one place and discuss the price changes there.']], suggestions:[['Measure the living room before ordering a sofa.','00:12'],['Maya will compare two desks by Friday.','01:06'],['Use the shared shortlist to discuss product choices and price changes.','02:28']] },
+];
+export const initialNotes = Object.fromEntries(fixtures.map(fixture => [fixture.id, { original: fixture.original, proposals: [], generation: 0 }]));
+
+export function makeProposals(fixture) {
+  return fixture.suggestions.map(([text, sourceTime], index) => ({ id: `${fixture.id}-${index}`, text, source: sourceTime, state:'pending' }));
+}
