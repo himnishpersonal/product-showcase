@@ -10,6 +10,7 @@ import { currency, useSessionState } from './sandboxes/shared';
 import { initial as initialTally, summarize as summarizeTally } from './sandboxes/tally-model';
 import { fixtures as mochiFixtures, initialNotes, makeProposals } from './sandboxes/mochi-model';
 import { loadBoard, addActivity, updateBoard, storageKey } from './sandboxes/cart-model';
+import LetterAlchemyDemo, { LetterAlchemyPreview } from './sandboxes/LetterAlchemy';
 
 function Arrow({ chevron = true }) {
   return <span aria-hidden="true" className="arrow">{chevron ? '›' : '→'}</span>;
@@ -172,7 +173,7 @@ function MeanderPreview() {
   );
 }
 
-const previews = { tally: TallyPreview, mochi: MochiPreview, cartparty: CartPreview, meander: MeanderPreview };
+const previews = { tally: TallyPreview, mochi: MochiPreview, cartparty: CartPreview, meander: MeanderPreview, letteralchemy: LetterAlchemyPreview };
 
 function ProjectPreview({ id }) {
   const Preview = previews[id];
@@ -202,7 +203,6 @@ function Project({ id }) {
   const project = projects[id];
   return <article id={id} tabIndex={-1} className={`project project-${id}`}>
     <div className="project-info">
-      <p className="project-type">{project.type}</p>
       <h3>{project.name}</h3>
       <p className="project-summary">{project.summary}</p>
       <p className="project-origin">{project.origin}</p>
@@ -242,7 +242,7 @@ function Home() {
     <main id="top" tabIndex={-1}>
       <Intro />
       <section className="work shell" id="work" tabIndex={-1} aria-labelledby="work-title">
-        <div className="work-heading"><h2 id="work-title">Things I’ve built.</h2></div>
+      <div className="work-heading"><h2 id="work-title">Things I’ve built.</h2></div>
         <div className="project-exhibition">
           <ProjectIndex activeId={activeId} onSelect={setActiveId} onKeyDown={moveProject} />
           <div className="project-scene" key={activeId}>
@@ -250,9 +250,17 @@ function Home() {
           </div>
         </div>
       </section>
+      <section className="experience shell" aria-labelledby="experience-title">
+        <div className="experience-heading"><h2 id="experience-title">Experience</h2><p>Incoming Product Engineer 2 · Appian</p></div>
+        <div className="experience-results">
+          <article><strong>85%</strong><p>less manual research time</p><span>Fannie Mae · 115+ analysts</span></article>
+          <article><strong>75 → &lt;10 min</strong><p>per transcript reviewed</p><span>Fannie Mae · 20 counterparties</span></article>
+          <article><strong>3h / day</strong><p>manual reporting removed</p><span>Hughes Network Systems</span></article>
+        </div>
+      </section>
       <section className="about shell" id="about" tabIndex={-1}>
         <h2>About</h2>
-        <div><p>I work across interface design, full-stack engineering and applied AI. I’m especially interested in how intelligent systems fit into everyday software.</p>
+        <div><p>I design and build products, from interfaces to full-stack systems and applied AI.</p>
           <section className="contact" id="contact" aria-labelledby="contact-title"><h3 id="contact-title">Want to connect?</h3><div className="contact-links"><a href="mailto:himnish03@gmail.com">himnish03@gmail.com</a><a href="https://www.linkedin.com/in/himnish-sambaraju-82b33a228" target="_blank" rel="noreferrer">LinkedIn</a></div></section>
         </div>
       </section>
@@ -266,9 +274,10 @@ const loadSandboxes = {
   mochi: () => import('./sandboxes/Mochi'),
   cartparty: () => import('./sandboxes/CartParty'),
   meander: () => import('./sandboxes/Meander'),
+  letteralchemy: () => Promise.resolve({ default: LetterAlchemyDemo }),
 };
 const sandboxes = Object.fromEntries(Object.entries(loadSandboxes).map(([id, load]) => [id, lazy(load)]));
-const caseSections = [['demo', 'Sandbox'], ['problem', 'The problem'], ['decisions', 'Product decisions'], ['architecture', 'Architecture'], ['results', 'Results']];
+const caseSections = [['demo', 'Demo'], ['problem', 'Why'], ['decisions', 'Choices'], ['architecture', 'How it works'], ['results', 'Results']];
 
 function Flow({ steps }) {
   return <div className="case-flow" aria-label={steps.join(', then ')}>{steps.map((step,index) => <React.Fragment key={step}>{index > 0 && <span className="flow-arrow" aria-hidden="true">→</span>}<span className="flow-step">{step}</span></React.Fragment>)}</div>;
@@ -289,17 +298,18 @@ function CaseStudy({ id }) {
   return <>
     <Header casePage={id} />
     <main id="case-main" tabIndex={-1} className={`case shell case-${id}`}>
-      <div className="case-heading"><div><p className="project-type">{project.type}</p><h1>{project.name}</h1></div><p>{project.summary}</p></div>
+      <div className="case-heading"><h1>{project.name}</h1><p>{project.summary}</p></div>
       <div className="case-layout">
         <aside className="case-meta">
           <div><h2>Role</h2><p>{project.role}</p></div>
           <div><h2>Stack</h2><p>{project.stack}</p></div>
+          {project.collaborator && <div className="case-collaborator"><h2>{project.collaborator.title}</h2><a href={project.collaborator.url} target="_blank" rel="noreferrer">{project.collaborator.name} <Arrow /></a></div>}
           <div className="case-links">{project.links.map(link => <a key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.title} <Arrow /></a>)}</div>
           <nav aria-label="Case study sections">{caseSections.map(([section,label]) => <PortfolioLink key={section} href={`#/work/${id}/${section}`}>{label}</PortfolioLink>)}</nav>
         </aside>
         <div className="case-content">
           <section className="case-sandbox" id="case-demo" tabIndex={-1} aria-label={`${project.name} sandbox`}>
-            <div className="case-section-label"><h2>Interactive demo</h2></div>
+            <div className="case-section-label"><h2>Try it</h2></div>
             <div className="project-preview case-preview" data-preview-id={id}>
               <Suspense fallback={<div className="case-loading">Loading {project.name}…</div>}><Sandbox key={id} /></Suspense>
             </div>
@@ -307,7 +317,7 @@ function CaseStudy({ id }) {
           <article className="case-article">
             <section id="case-problem" tabIndex={-1}><h2>Why I built it</h2><p>{project.problem}</p></section>
             <section id="case-decisions" tabIndex={-1}><h2>Product decisions</h2><div className="decision-list">{project.decisions.map((decision,index) => <div key={decision.title} className="decision"><h3>{decision.title}</h3><p>{decision.text}</p>{decision.example && <Flow steps={decision.example}/>} {decision.comparison && <div className="case-comparison">{decision.comparison.map(item => <p key={item}>{item}</p>)}</div>}<DecisionEvidence id={id} index={index}/></div>)}</div></section>
-            <section id="case-architecture" tabIndex={-1}><h2>Technical architecture</h2><Flow steps={project.architecture.flow}/><p>{project.architecture.detail}</p></section>
+            <section id="case-architecture" tabIndex={-1}><h2>How it works</h2><Flow steps={project.architecture.flow}/><p>{project.architecture.detail}</p></section>
             <section id="case-results" tabIndex={-1}><h2>Results</h2><p>{project.results}</p></section>
           </article>
         </div>

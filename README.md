@@ -1,6 +1,6 @@
 # Himnish — Product engineer
 
-An editorial portfolio of Tally, MOCHI, CartParty, and Meander, with interactive product demos and case studies.
+An editorial portfolio of Tally, MOCHI, CartParty, Meander, and Letter Alchemy, with interactive product demos and case studies.
 
 ## Development
 

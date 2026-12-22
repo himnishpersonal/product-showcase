@@ -5,7 +5,7 @@ const NavigationContext = createContext(null);
 export const NavigationProvider = NavigationContext.Provider;
 
 const pageFromHash = (hash = window.location.hash) =>
-  hash.match(/^#\/work\/(tally|mochi|cartparty|meander)(?:\/(demo|problem|decisions|architecture|results|lessons))?$/)?.[1] || null;
+  hash.match(/^#\/work\/(tally|mochi|cartparty|meander|letteralchemy)(?:\/(demo|problem|decisions|architecture|results|lessons))?$/)?.[1] || null;
 
 const sectionFromHash = hash => hash.match(/^#\/work\/[^/]+\/(demo|problem|decisions|architecture|results|lessons)$/)?.[1];
 

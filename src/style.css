@@ -40,7 +40,6 @@ p, h1, h2, h3, h4, h5 { margin: 0; }
 .work > h2 { font-weight: 550; font-size: 14px; margin: 0; padding: 18px 0 22px; border-top: 1px solid var(--line); }
 .project { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; margin-bottom: 106px; scroll-margin-top: 18px; }
 .project-info { align-self: center; }
-.project-type { color: var(--muted); font-size: 13px; line-height: 1.4; font-weight: 450; }
 .project h3 { font-size: clamp(42px, 4.3vw, 66px); line-height: 1; font-weight: 520; letter-spacing: -.065em; margin: 0 0 24px; }
 .project-summary { font-size: clamp(16px, 1.35vw, 19px); line-height: 1.5; max-width: 330px; }
 .project-origin { color: var(--muted); font-size: 14px; line-height: 1.65; margin-top: 17px; max-width: 310px; }

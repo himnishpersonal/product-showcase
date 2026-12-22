@@ -1,8 +1,7 @@
 export const projects = {
   tally: {
     name: 'Tally',
-    type: 'Personal finance',
-    summary: 'An AI assistant for logging expenses, managing budgets and forecasting cash flow.',
+    summary: 'AI-assisted expense logging, budgets and cash-flow forecasts.',
     origin: 'I built Tally to manage my own finances. My friends and family use it now, too.',
     role: 'Product design, frontend, financial logic and AI integration',
     stack: 'React, TypeScript, Python, FastAPI, LangGraph, OpenAI, SQLAlchemy, SQLite / PostgreSQL',
@@ -18,8 +17,7 @@ export const projects = {
   },
   mochi: {
     name: 'MOCHI',
-    type: 'Local AI · macOS',
-    summary: 'A private AI notetaker. Record conversations and turn them into useful notes, entirely on your Mac.',
+    summary: 'A private, on-device AI notetaker for capturing and enhancing notes.',
     origin: 'I wanted a notetaker for my master’s lectures and tutorials. I didn’t want another AI subscription, so I built my own.',
     role: 'Product design, native desktop engineering, local AI and agent integration',
     stack: 'React, TypeScript, Tauri, Rust, SQLite, Whisper.cpp, Qwen3, llama.cpp, MCP',
@@ -35,8 +33,7 @@ export const projects = {
   },
   cartparty: {
     name: 'CartParty',
-    type: 'Collaborative shopping',
-    summary: 'A shared board for saving products, making decisions together and tracking prices.',
+    summary: 'A shared board to save products, vote and track prices.',
     origin: 'I built CartParty to help my roommates and me furnish our new apartment.',
     role: 'Product design, web app, real-time backend and browser extension',
     stack: 'React, TypeScript, NestJS, Socket.io, Prisma, PostgreSQL, BullMQ, Redis, Chrome MV3',
@@ -52,8 +49,7 @@ export const projects = {
   },
   meander: {
     name: 'Meander',
-    type: 'Generative art',
-    summary: 'A recorded walk becomes an abstract artwork, shaped by the way you moved.',
+    summary: 'A walk becomes an abstract artwork, shaped by its path.',
     origin: 'The Go engine evaluates 28 compositions and selects one canonical print.',
     role: 'Product design, creation studio and generative engine',
     stack: 'Next.js, React, TypeScript, Go, SVG / PNG, PostgreSQL',
@@ -66,5 +62,22 @@ export const projects = {
     ],
     architecture: { flow: ['Next.js creation studio', 'Go route processing & scoring', 'Canonical artwork + recipe'], detail: 'The Go engine projects, resamples and smooths each route before building and scoring a vector field. It exports SVG and PNG with the recipe and movement fingerprint. This sandbox compiles the actual Go engine to WebAssembly and runs it in a browser worker using public route fixtures.' },
     results: 'The repository contains a tested deterministic engine, public validation routes, example artworks and a creation studio. Its calibration includes a first-upload case that needs no personal history.',
+  },
+  letteralchemy: {
+    name: 'Letter Alchemy',
+    summary: 'A daily word-chain puzzle with color-coded clues.',
+    origin: 'Co-created with Olivia Borgula as a playful exercise in game design.',
+    role: 'Visual design and interaction',
+    collaborator: { name: 'Olivia Borgula', title: 'Co-creator', url: 'https://www.linkedin.com/in/olivia-borgula/' },
+    stack: 'React, FastAPI, PostgreSQL',
+    links: [],
+    problem: 'We wanted a word puzzle that felt inviting to explore. The visual system needed to make each transformation legible while leaving room for discovery.',
+    decisions: [
+      { title: 'Let color carry the clue', text: 'Each step has its own color marker. In Standard mode, players can reveal a concise transformation hint when they need it. In Hard mode, the markers stay symbolic and the chain is left to the player.' },
+      { title: 'Make each move feel tactile', text: 'Square letter tiles and deliberate reveal motion make the chain easy to scan. Input and feedback stay close to the word being edited, keeping attention on the puzzle.' },
+      { title: 'Keep the daily ritual lightweight', text: 'The game saves progress on the player’s device and offers a new word chain each day. We built it as a small, complete game rather than a subscription product.' },
+    ],
+    architecture: { flow: ['React puzzle board', 'FastAPI move validation', 'Daily puzzles and completion'], detail: 'A shared rules engine validates each move. The graph-based generator prepares batches of 30 puzzles for the daily rotation.' },
+    results: 'A finished daily puzzle with Standard and Hard modes, plus progress saved on the player’s device.',
   },
 };
