@@ -344,9 +344,10 @@ function CaseStudy({ id }) {
   const Sandbox = sandboxes[id];
   const ids = Object.keys(projects);
   const next = ids[(ids.indexOf(id) + 1) % ids.length];
-  const [activeSection, setActiveSection] = useState(() => window.location.hash.match(/^#\/work\/[^/]+\/(demo|problem|decisions|architecture|results)$/)?.[1] || 'demo');
+  const initialSection = window.location.hash.match(/^#\/work\/[^/]+\/(demo|problem|decisions|architecture|results)$/)?.[1] || 'demo';
+  const [activeSection, setActiveSection] = useState(initialSection);
   const [activeDecision, setActiveDecision] = useState(0);
-  const manualNavSection = useRef(null);
+  const manualNavSection = useRef(initialSection !== 'demo' || window.location.hash.endsWith('/demo') ? initialSection : null);
   useEffect(() => {
     const sections = caseSections.map(([key]) => document.getElementById(`case-${key}`)).filter(Boolean);
     const markRevealed = element => {
@@ -372,8 +373,10 @@ function CaseStudy({ id }) {
     decisions.forEach(decision => decisionObserver.observe(decision));
     const clearManual = () => { manualNavSection.current = null; };
     const restoreSection = () => {
-      manualNavSection.current = null;
-      setActiveSection(window.location.hash.match(/^#\/work\/[^/]+\/(demo|problem|decisions|architecture|results)$/)?.[1] || 'demo');
+      const routeSection = window.location.hash.match(/^#\/work\/[^/]+\/(demo|problem|decisions|architecture|results)$/)?.[1] || null;
+      const section = routeSection || 'demo';
+      manualNavSection.current = routeSection ? section : null;
+      setActiveSection(section);
     };
     const clearManualOnKeydown = event => { if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key)) clearManual(); };
     window.addEventListener('wheel',clearManual,{passive:true});
@@ -402,7 +405,7 @@ function CaseStudy({ id }) {
             <div className="case-section-label"><h2>Try it</h2></div>
             <p className="case-demo-instruction">{project.demoInstruction}</p>
             <div className="project-preview case-preview" data-preview-id={id}>
-              <Suspense fallback={<div className="case-loading">Loading {project.name}…</div>}><Sandbox key={id} /></Suspense>
+              <Suspense fallback={<div className={`case-loading case-loading-${id}`}>Loading {project.name}…</div>}><Sandbox key={id} /></Suspense>
             </div>
           </section>
           <article className="case-article">
@@ -412,7 +415,7 @@ function CaseStudy({ id }) {
               <div className="decision-sticky-visual" aria-label={`Product detail for ${project.decisions[activeDecision]?.title}`}><div className="decision-visual-transition" key={`${id}-${activeDecision}`}><DecisionVisual id={id} index={activeDecision}/></div></div>
             </div></section>
             <section id="case-architecture" tabIndex={-1}><h2>How it works</h2><ArchitectureMap streams={project.architecture.streams}/></section>
-            <section id="case-results" tabIndex={-1}><h2>Results</h2><dl className="case-result-list"><div><dt>In practice</dt><dd>{project.results.evidence}</dd></div><div><dt>Limit</dt><dd>{project.results.limit}</dd></div></dl></section>
+            <section id="case-results" tabIndex={-1}><h2>Results</h2><p>{project.results}</p></section>
           </article>
         </div>
       </div>

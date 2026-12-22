@@ -113,6 +113,7 @@
 
 /* Larger case visuals, concise demo prompts, and responsive system flows. */
 .case-demo-instruction{margin:0 0 15px;font-size:14px;line-height:1.55;color:var(--muted)}
+.case-loading-tally{min-height:785px}.case-loading-mochi{min-height:525px}.case-loading-cartparty{min-height:850px}.case-loading-meander{min-height:815px}.case-loading-letteralchemy{min-height:445px}
 .case-article{max-width:960px}
 .decision-story{grid-template-columns:minmax(0,.9fr) minmax(320px,1.1fr);gap:40px}
 .decision-sticky-visual,.decision-visual-transition{min-height:320px}
@@ -132,10 +133,9 @@
 .alchemy-clue-visual i{display:grid;place-items:center;width:22px;height:22px;color:white;font-size:14px;font-style:normal}
 .alchemy-clue-visual i.rose{background:#db8e8e}.alchemy-clue-visual i.ochre{background:#c48a40}.alchemy-clue-visual i.sage{background:#719c73}.alchemy-clue-visual i.violet{background:#9669a8}
 .alchemy-clue-visual b{font-size:12px;font-weight:600}.alchemy-clue-visual span{font-size:12px;line-height:1.4;font-variant-numeric:tabular-nums}
-.case-result-list{margin-top:19px;border-top:1px solid var(--line)}
-.case-result-list>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
-.case-result-list dt{font-size:12px;font-weight:550;color:#53574f}
-.case-result-list dd{font-size:14px;line-height:1.7;color:var(--muted)}
 @media(max-width:800px){.decision-story{display:block}.decision-sticky-visual{display:none}.decision-inline-visual{display:block;margin-top:16px}.decision-inline-visual .choice-visual,.decision-inline-visual .case-evidence{min-height:240px}}
-@media(max-width:600px){.architecture-flow{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}.architecture-step{padding:8px 0 8px 12px}.architecture-arrow{justify-self:start;margin-left:2px;line-height:1;transform:rotate(90deg)}.case-result-list>div{grid-template-columns:1fr;gap:6px}}
+@media(max-width:600px){.architecture-flow{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}.architecture-step{padding:8px 0 8px 12px}.architecture-arrow{justify-self:start;margin-left:2px;line-height:1;transform:rotate(90deg)}}
+@media(min-width:751px) and (max-width:800px){.case-loading-tally{min-height:795px}.case-loading-mochi{min-height:530px}.case-loading-cartparty{min-height:855px}.case-loading-meander{min-height:675px}.case-loading-letteralchemy{min-height:450px}}
+@media(min-width:451px) and (max-width:750px){.case-loading-tally{min-height:1075px}.case-loading-mochi{min-height:595px}.case-loading-cartparty{min-height:980px}.case-loading-meander{min-height:1410px}.case-loading-letteralchemy{min-height:410px}}
 @media(max-width:450px){.case-demo-instruction{font-size:13px}.decision-inline-visual .choice-visual,.decision-inline-visual .case-evidence{min-height:230px}.alchemy-clue-visual>div{grid-template-columns:22px 82px minmax(0,1fr);gap:7px}.alchemy-clue-visual span{font-size:10px}}
+@media(max-width:450px){.case-loading-tally{min-height:1150px}.case-loading-mochi{min-height:650px}.case-loading-cartparty{min-height:1150px}.case-loading-meander{min-height:1040px}.case-loading-letteralchemy{min-height:395px}}

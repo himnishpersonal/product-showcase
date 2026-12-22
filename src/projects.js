@@ -18,7 +18,7 @@ export const projects = {
       { label: 'AI entry', steps: [{ name: 'Chat request', detail: 'User-provided text and attachments' }, { name: 'LangGraph', detail: 'Conversation state and tool routing' }, { name: 'OpenAI Responses API', detail: 'Configured model inference' }, { name: 'Reviewed operation', detail: 'Validated before ledger changes' }] },
       { label: 'Forecast', steps: [{ name: 'Confirmed balances', detail: 'Plus recorded obligations' }, { name: 'scikit-learn model', detail: 'Optional spending estimate after validation' }, { name: 'Scenario comparison', detail: 'Suggested transfer, never a payment' }] },
     ] },
-    results: { evidence: 'I use Tally for day-to-day expenses and cash-flow planning. Friends and family use it too.', limit: 'A forecast depends on current balances and recorded bills. Learned spending estimates require enough verified history. Tally has no bank connection or payment execution, and AI chat needs a configured OpenAI model.' },
+    results: 'I use Tally for day-to-day expenses and cash-flow planning. Friends and family use it too.',
   },
   mochi: {
     name: 'MOCHI',
@@ -39,7 +39,7 @@ export const projects = {
       { label: 'On-device AI', steps: [{ name: 'Recorded audio', detail: 'Stored on the Mac' }, { name: 'Whisper.cpp', detail: 'Local transcription' }, { name: 'Qwen3 · llama.cpp', detail: 'Local note generation' }, { name: 'Enhanced note', detail: 'Separate, editable draft with source references' }] },
       { label: 'Optional sharing', steps: [{ name: 'User-selected notes', detail: 'Folder and source permissions' }, { name: 'Read-only MCP server', detail: 'Off until started' }, { name: 'Connected client', detail: 'May send retrieved context to its model provider' }] },
     ] },
-    results: { evidence: 'I use MOCHI for master’s notes and learning tutorials. Original notes stay editable beside reviewed AI-enhanced notes with transcript references.', limit: 'Whisper and Qwen models must be installed, and output still needs review. Optional MCP sharing is read-only, but a connected cloud client can send retrieved notes to its provider.' },
+    results: 'I use MOCHI for master’s notes and learning tutorials. Original notes stay editable beside reviewed AI-enhanced notes with transcript references.',
   },
   cartparty: {
     name: 'CartParty',
@@ -59,7 +59,7 @@ export const projects = {
       { label: 'Shared board', steps: [{ name: 'React app + Chrome extension', detail: 'Manual, user-reviewed product capture' }, { name: 'NestJS API', detail: 'Authenticated REST and Socket.io' }, { name: 'Prisma + PostgreSQL', detail: 'Parties, votes, comments and price history' }] },
       { label: 'Price checks', steps: [{ name: 'Hourly trigger', detail: 'API scheduler or protected GitHub Actions request' }, { name: 'BullMQ + Redis', detail: 'Enqueue the scan' }, { name: 'Price processor', detail: 'Read public product-page metadata' }, { name: 'Price history', detail: 'Append only an extracted observation' }] },
     ] },
-    results: { evidence: 'CartParty came from furnishing a new apartment with my roommates. The app brings our shortlist, votes and discussion together, with a browser extension for saving a product from its page.', limit: 'Price checks skip pages that block requests or expose no supported price. The portfolio sandbox syncs example activity in browser storage and simulates price observations.' },
+    results: 'CartParty came from furnishing a new apartment with my roommates. The app brings our shortlist, votes and discussion together, with a browser extension for saving a product from its page.',
   },
   meander: {
     name: 'Meander',
@@ -80,7 +80,7 @@ export const projects = {
       { label: 'Saved work', steps: [{ name: 'Google-authenticated account', detail: 'Creation and visibility controls' }, { name: 'PostgreSQL', detail: 'Accounts and artwork records' }, { name: 'Cloudflare R2', detail: 'Finished artwork objects' }] },
       { label: 'Portfolio demo', steps: [{ name: 'Public route fixture', detail: 'Bundled with the portfolio' }, { name: 'Go → WebAssembly worker', detail: 'Runs the original engine in-browser' }, { name: 'Local browser storage', detail: 'Keeps generated demo settings and artwork' }] },
     ] },
-    results: { evidence: 'One route produces one reproducible artwork. The tested Go engine evaluates 28 compositions, records its winning recipe and supports a cold start with no personal history.', limit: 'Source routes are processed in memory and aren’t saved with the artwork. Screenshot input contributes geometry only, so it cannot supply pace or elevation.' },
+    results: 'One route produces one reproducible artwork. The tested Go engine evaluates 28 compositions, records its winning recipe and supports a cold start with no personal history.',
   },
   letteralchemy: {
     name: 'Letter Alchemy',
@@ -101,6 +101,6 @@ export const projects = {
       { label: 'Daily play', steps: [{ name: 'React + Vite client', detail: 'Standard and Hard modes' }, { name: 'FastAPI', detail: 'Serves puzzles and validates each move' }, { name: 'Shared Python rules', detail: 'Used by play and puzzle audit' }, { name: 'PostgreSQL', detail: 'Released puzzle bank and completions' }] },
       { label: 'Puzzle supply', steps: [{ name: 'Pinned word lists', detail: 'Filtered game lexicon' }, { name: 'Offline generator + audit', detail: 'Builds batches of 30' }, { name: 'Scheduled batch workflow', detail: 'Adds puzzles to the bank when needed' }] },
     ] },
-    results: { evidence: 'Co-created with Olivia, the game uses color-coded clues to make word transformations legible and gives players a harder mode with clues hidden.', limit: 'The 30-puzzle batch passes automated checks, but still needs human playtesting before public launch. This portfolio demo illustrates clue behavior without calling the live puzzle API.' },
+    results: 'Co-created with Olivia, the game uses color-coded clues to make word transformations legible and gives players a harder mode with clues hidden.',
   },
 };
